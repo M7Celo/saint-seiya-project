@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: saint-seiya-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/saint_seiya_db
+    username: saint_seiya_user
+    password: saint_seiya_password
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: true
+
+  mongodb:
+    uri: mongodb://saint_seiya_user:saint_seiya_password@localhost:27017/saint_seiya_db?authSource=admin&uuidRepresentation=standard

@@ -1,0 +1,37 @@
+﻿services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: saint_seiya_postgres_container
+    environment:
+      POSTGRES_DB: saint_seiya_db
+      POSTGRES_USER: saint_seiya_user
+      POSTGRES_PASSWORD: saint_seiya_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saint_seiya_user -d saint_seiya_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mongodb:
+    image: mongo:7
+    container_name: saint_seiya_mongo_container
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: saint_seiya_user
+      MONGO_INITDB_ROOT_PASSWORD: saint_seiya_password
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  mongodata:
