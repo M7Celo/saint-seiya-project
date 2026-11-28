@@ -1,0 +1,227 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #131c36 0%, #070b16 65%, #04060d 100%);
+  color: #e8ecf5;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 3rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(7, 11, 22, 0.85);
+  backdrop-filter: blur(8px);
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    .star {
+      color: #f5c542;
+      font-size: 1.3rem;
+    }
+
+    small {
+      color: #f5c542;
+      font-weight: 600;
+      margin-left: 0.4rem;
+    }
+  }
+
+  .menu {
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #9aa7c7;
+      cursor: pointer;
+
+      &.active {
+        color: #f5c542;
+        border-bottom: 2px solid #f5c542;
+        padding-bottom: 0.25rem;
+      }
+
+      &.disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+.hero {
+  text-align: center;
+  padding: 3.5rem 1.5rem 2rem;
+
+  .eyebrow {
+    color: #5bc0eb;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    margin: 0;
+    letter-spacing: 1px;
+
+    span {
+      color: #f5c542;
+      text-shadow: 0 0 20px rgba(245, 197, 66, 0.35);
+    }
+  }
+
+  .subtitle {
+    max-width: 620px;
+    margin: 1rem auto 0;
+    color: #9aa7c7;
+    line-height: 1.6;
+  }
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+
+.sagas-selector {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+
+  .saga-tab {
+    background: rgba(19, 28, 54, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #e8ecf5;
+    padding: 0.85rem 1.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+
+    .ordem {
+      color: #f5c542;
+      font-weight: 700;
+    }
+
+    &:hover,
+    &.selected {
+      border-color: #f5c542;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.18), rgba(19, 28, 54, 0.95));
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.25);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.saga-showcase {
+  background: rgba(13, 19, 38, 0.85);
+  border: 1px solid rgba(245, 197, 66, 0.35);
+  border-radius: 14px;
+  padding: 2.2rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+
+  .showcase-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
+
+    .badge {
+      display: inline-block;
+      background: rgba(91, 192, 235, 0.15);
+      color: #5bc0eb;
+      border: 1px solid rgba(91, 192, 235, 0.4);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      margin: 0.8rem 0 0.5rem;
+      font-size: 2rem;
+      color: #f5c542;
+    }
+
+    .descricao {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+  }
+}
+
+.lore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+
+  .lore-card {
+    background: rgba(7, 11, 22, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 1.4rem;
+
+    h3 {
+      margin-top: 0;
+      color: #f5c542;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0;
+      color: #d8e1f0;
+      line-height: 1.7;
+
+      a {
+        color: #5bc0eb;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .empty {
+      color: #64748b;
+      font-style: italic;
+      margin: 0;
+    }
+  }
+}
+
+.status-box {
+  text-align: center;
+  padding: 2rem;
+  color: #9aa7c7;
+  background: rgba(13, 19, 38, 0.7);
+  border-radius: 10px;
+
+  &.error {
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+  }
+}
